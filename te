@@ -1,0 +1,30 @@
+import pandas as pd
+from datetime import datetime
+
+# Customer database
+customers = pd.read_csv("customers.csv")
+
+message_template = """
+Hello {name},
+
+Thank you for shopping with Ravi General Store.
+
+🎉 New offers are available this week.
+🛒 Visit us for exciting discounts.
+
+Thank you,
+Ravi General Store
+"""
+
+print("Sending Messages...\n")
+
+for index, customer in customers.iterrows():
+    message = message_template.format(
+        name=customer["name"]
+    )
+
+    print(f"Sending to {customer['mobile']}")
+    print(message)
+    print("-" * 50)
+
+print(f"\nCompleted at {datetime.now()}")
